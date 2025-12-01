@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksploitasi SDA Indonesia</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+    crossorigin="anonymous"
+  />
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+/* ============================= */
+/* FONT IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+/* ============================= */
+/* GLOBAL STYLING */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f6ffff; /* soft pink background */
+    font-family: "Poppins", sans-serif;
+    color: #000; /* semua teks default jadi hitam */
+    line-height: 1.6;
+}
+
+/* ============================= */
+/* NAVBAR */
+.navbar {
+    background: #429c9c !important;
+    border-bottom: 1px solid #f8f8fb;
+}
+.navbar-brand {
+    color: #f8f8fb !important; /* title navbar tetap pink */
+    font-weight: 600;
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+}
+.nav-link {
+    color: #f9f9fb !important; /* navbar link tetap pink */
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-link:hover {
+    color: #18176d !important;
+}
+.nav-link.active {
+    color: #18176d !important;
+}
+
+/* ============================= */
+/* HEADINGS */
+h1, h3 {
+    font-family: "Playfair Display", serif;
+    color: #18176d; /* title & subtitle tetap biru */
+}
+h1 {
+    font-size: 2.5rem;
+}
+h3 {
+    font-size: 1.8rem;
+}
+
+/* ============================= */
+/* PARAGRAPHS & LISTS */
+p, li, blockquote, footer, .card-text {
+    color: #000; /* semua teks lainnya jadi hitam */
+    font-family: "Cormorant Garamond", serif;
+}
+ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* ============================= */
+/* IMAGES */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.img-fluid:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ============================= */
+/* SECTIONS */
+section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* ============================= */
+/* LINKS & BUTTONS */
+a.btn {
+    font-family: "Cormorant Garamond", serif;
+    background-color: #000; /* button jadi hitam */
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a.btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* ============================= */
+/* FOOTER */
+footer {
+    background: #4a79bb; /* blue */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 1.1rem;
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* teks p di footer jadi putih */
+footer p {
+    color: white;
+}
+
+/* ============================= */
+/* RESPONSIVE PADDING */
+@media (max-width: 768px) {
+    .px-3 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+
+/* ============================= */
+/* Gaya gambar hover + parallax */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.img-fluid:hover {
+    /* sedikit zoom & shadow saat hover */
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Container perspective untuk efek 3D */
+.img-hover {
+    perspective: 1000px;
+}
+</style>
+
+<script>
+/* ============================= */
+/* Efek parallax mengikuti kursor */
+const imgs = document.querySelectorAll('.img-fluid');
+
+imgs.forEach(img => {
+    // Bungkus tiap gambar dengan div.img-hover biar efek perspektif jalan
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('img-hover');
+    img.parentNode.insertBefore(wrapper, img);
+    wrapper.appendChild(img);
+
+    wrapper.addEventListener('mousemove', e => {
+        const rect = img.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * 5; // max ±5deg
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        img.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+        img.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1.03)';
+    });
+});
+</script>
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+ <nav class="navbar navbar-expand-lg bg-danger-subtle shadow-sm">
+  <div class="container-fluid">
+    <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./img/serviam.png" alt="Logo" width="65" height="55" class="me-2"/>
+   </a>
+    <a class="navbar-brand fw-bold" href="#">SAS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="./home.html">Home</a>
+        <a class="nav-link text-danger" href="./bentuk.html">Jenis</a>
+        <a class="nav-link text-danger" href="./transformasi.html">Transformasi</a>
+        <a class="nav-link text-danger" href="./kasus.html">Kasus</a>
+        <a class="nav-link text-danger" href="./undang.html">UURI</a>
+        <a class="nav-link text-danger" href="./tentangkami.html">Tentang Kami</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <!-- Content -->
+  <div class="container my-5">
+    <h1 class="text-center mb-4">Tentang Kami</h1>
+    <br>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+   <!-- Card 1 -->
+    <div class="col">
+    <div class="card">
+      <img src="./img/nay.jpg" class="card-img-top" alt="Nay">
+    </div>
+    </div>
+    <div class="card" style="width: 45rem;">
+  <div class="card-body">
+    <h5 class="card-title">Nay X2/14</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">Joanesta Naydeyoel Ndahur</h6>
+    <ul>
+        <li>Mencari informasi mengenai jenis, bentuk, dan dampak eksploitasi SDA</li>
+        <li>Mencari informasi mengenai masa kolonialisme</li>
+        <li>Membuat, mendesain, dan mencantumkan informasi pada halaman "Jenis-Jenis Eksploitasi SDA"</li>
+        <li>Membuat, mendesain, dan mencantumkan informasi pada halaman "Tentang Kami"</li>
+        <li>Membuat dan mendesain halaman "Transformatif Eksploitasi SDA"</li>
+        <li>Membuat halaman utama</li>
+        <li>Mendesain halaman utama</li>
+        <li>Mencari kasus eksploitasi SDA</li>
+        <li>Mencari UURI yang berkaitan dengan SDA</li>
+      </ul>
+  </div>
+</div>
+  <!-- Card 2 -->
+  <div class="col">
+    <div class="card">
+      <img src="./img/cello.jpg" class="card-img-top" alt="Cello">
+      </div>
+    </div>
+    <div class="card" style="width: 45rem;">
+  <div class="card-body">
+    <h5 class="card-title">Cello X2/19</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">Marcello Kent Raru</h6>
+    <ul>
+        <li>Mencari kasus eksploitasi </li>
+        <li>Mencari kasus-kasus eksploitasi SDA</li>
+        <li>Mencari foto-foto</li>
+        <li>Membuat halaman utama</li>
+        <li>Membuat, mendesain, dan mencantumkan informasi halaman "Kasus Nyata"</li>
+        <li>Membuat dan mendesain warna website</li>
+        <li>Mencari kasus eksploitasi SDA</li>
+  </div>
+</div>
+  <!-- Card 3 -->
+  <div class="col">
+    <div class="card">
+      <img src="./img/luigie.jpg" class="card-img-top" alt="Luigie">
+       </div>
+    </div>
+    <div class="card" style="width: 45rem;">
+  <div class="card-body">
+    <h5 class="card-title">Luigie X2/26</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">Reinard Luigie Wijaya</h6>
+    <ul>
+        <li>Mencari UURI yang berkaitan dengan SDA</li>
+        <li>Mencari informasi mengenai neukolonialisme</li>
+        <li>Mencari foto-foto</li>
+        <li>Mencari kasus eksploitasi SDA</li>
+      </ul>
+  </div>
+</div>
+
+<!--Video-->
+<div class="col">
+  <video width="500px" controls class="mb-4">
+    <source src="./img/vid2.mp4" type="video/mp4">
+  </video>
+</div>
+    <div class="card" style="width: 45rem;">
+  <div class="card-body">
+    <h5 class="card-title">Pembuatan Lip Balm</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">Prakarya Olahan Produk Non Pangan</h6>
+  </div>
+</div>
+</div>
+
+<!-- Daftar Pustaka -->
+<div class="container my-5"></div>
+    <h2 class="text-center mb-4">Daftar Pustaka</h2>
+    <br> 
+  <div class="card">
+  <div class="card-body">
+   <ul>
+    <p><i></i></p>
+    <p>N, Rochaman. (2025, 21 Juli). <i>NELAYAN TERANCAM, LAUT TERLUKA: DAMPAK IUU FISHING BAGI MASYARAKAT DAN EKOSISTEM.</i> Diakses pada 27 November 2025, dari https://www.kkp.go.id/news/news-detail/nelayan-terancam-laut-terluka-dampak-iuu-fishing-bagi-masyarakat-dan-ekosistem-08ny.html</p>
+    <p>U. Stevanus, K. Flora,& I. Pricillia. (20225, 20 Mei). <i>PENERAPAN SANKSI HUKUM TERHADAP EKSPLOITASI PENANGKAPAN IKAN DI PERAIRAN LAUT SULAWESI UTARA</i>Diakses pada 27 November 2025, dari https://ejournal.unsrat.ac.id/v3/index.php/lexprivatum/article/view/61898</p>
+    <p>B. Hengky & M. Jubhar. (2011). Eksploitasi dan Konservasi Sumberdaya Hayati Laut dan Pesisir di 
+Indonesia. <i>Jurnal Biologi Papua,</i> 3(1), 39-45</p>
+    <p>A. Ady. (2022, 18 Mei). <i>Penangkapan Ikan Ilegal Munculkan 5 Ancaman Bagi Laut Indonesia.</i> Diakses pada 27 November 2025, dari https://www.hukumonline.com/berita/a/penangkapan-ikan-ilegal-munculkan-5-ancaman-bagi-laut-indonesia-lt6284870ac05f3</p>
+    <p>R. Ajeng, S. Elsa, N. Kayla, & P. Raizky. (2024). DAMPAK EKSPLOITASI HUTAN TERHADAP EKONOMI DAN LINGKUNGAN<i> Indonesian Journal of Economy and Education Economy,</i>2(2), 419-424.</p>
+    <p>W. Maureen. (2025, 16 April). <i>Mineral extraction, environmental harm, and conflict: The role of EU due diligence in promoting sustainable practices in conflict hotspots.</i> Diakses pada 27 November 2025, dari https://ipisresearch.be/weekly-briefing/mineral-extraction-environmental-harm-and-conflict-the-role-of-eu-due-diligence-in-promoting-sustainable-practices-in-conflict-hotspots/#:~:text=Even%20outside%20conflict%2Dprone%20regions,well%20as%20long%2Dterm%20deforestation.</p>
+    <p>H. Rahel, S. Nadia, S. Edo, & S. Rosmaida. (2024). Eksploitasi Sumber Daya Alam Sumatera Utara pada Masa Kolonial: Implikasi dan Warisannya. <i>Journal of Education and Learning Evaluation,</i>1(2), 173-179</p>
+    <p>W. Muhammad. (2021, 12 November). <i>Eksploitasi Sumber Daya Alam, Luka Mendalam Kolonialisme Belanda di Indonesia.</i> Diakses pada 24 November 2025, dari https://www.kompasiana.com/muhammadwisnu6200/6732ca6ac925c478527b2682/eksploitasi-sumber-daya-alam-luka-mendalam-kolonialisme-belanda-di-indonesia?page=1&page_images=1</p>
+    <p>S. Raden. (2018, 29 Juli). <i>Di Rakornas KAMMI, Ahmad Basarah Bicara Soal Ancaman Neo Kolonialisme</i> Diakses pada 28 November 2025, dari https://news.detik.com/berita/d-4139545/di-rakornas-kammi-ahmad-basarah-bicara-soal-ancaman-neo-kolonialisme</p>
+    <p>B. Aryo. (2023, 10 Oktober). <i>Sulawesi Kian Hancur oleh Over Eksploitasi Nikel</i> Diakses pada 28 November 2025, dari https://betahita.id/news/detail/9346/sulawesi-kian-hancur-oleh-over-eksploitasi-nikel-.html?v=1700262676.</p>
+  </ul>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="container text-center my-5">
+  <blockquote>
+    <p class="mb-3 fs-5">"Menjadi pemimpin yang peduli, kreatif, dan berwawasan global"</p>
+    <footer class="blockquote-footer quote-name-black">Renstra Kampus St.Theresia</footer>
+  </blockquote>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-white text-center mt-5 p-3">
+  <p class="mb-0">&copy; Nay/14, Cello/19, Luigie/26. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

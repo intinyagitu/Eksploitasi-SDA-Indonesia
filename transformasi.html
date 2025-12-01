@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksploitasi SDA Indonesia</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+    crossorigin="anonymous"
+  />
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+/* ============================= */
+/* FONT IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+/* ============================= */
+/* GLOBAL STYLING */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f6ffff; /* soft pink background */
+    font-family: "Poppins", sans-serif;
+    color: #000; /* semua teks default jadi hitam */
+    line-height: 1.6;
+}
+
+/* ============================= */
+/* NAVBAR */
+.navbar {
+    background: #429c9c !important;
+    border-bottom: 1px solid #f8f8fb;
+}
+.navbar-brand {
+    color: #f8f8fb !important; /* title navbar tetap pink */
+    font-weight: 600;
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+}
+.nav-link {
+    color: #f9f9fb !important; /* navbar link tetap pink */
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-link:hover {
+    color: #18176d !important;
+}
+.nav-link.active {
+    color: #18176d !important;
+}
+
+/* ============================= */
+/* HEADINGS */
+h1, h3 {
+    font-family: "Playfair Display", serif;
+    color: #18176d; /* title & subtitle tetap biru */
+}
+h1 {
+    font-size: 2.5rem;
+}
+h3 {
+    font-size: 1.8rem;
+}
+
+/* ============================= */
+/* PARAGRAPHS & LISTS */
+p, li, blockquote, footer, .card-text {
+    color: #000; /* semua teks lainnya jadi hitam */
+    font-family: "Cormorant Garamond", serif;
+}
+ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* ============================= */
+/* IMAGES */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.img-fluid:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ============================= */
+/* SECTIONS */
+section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* ============================= */
+/* LINKS & BUTTONS */
+a.btn {
+    font-family: "Cormorant Garamond", serif;
+    background-color: #000; /* button jadi hitam */
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a.btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* ============================= */
+/* FOOTER */
+footer {
+    background: #4a79bb; /* blue */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 1.1rem;
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* teks p di footer jadi putih */
+footer p {
+    color: white;
+}
+
+/* ============================= */
+/* RESPONSIVE PADDING */
+@media (max-width: 768px) {
+    .px-3 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+
+/* ============================= */
+/* Gaya gambar hover + parallax */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.img-fluid:hover {
+    /* sedikit zoom & shadow saat hover */
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Container perspective untuk efek 3D */
+.img-hover {
+    perspective: 1000px;
+}
+</style>
+
+<script>
+/* ============================= */
+/* Efek parallax mengikuti kursor */
+const imgs = document.querySelectorAll('.img-fluid');
+
+imgs.forEach(img => {
+    // Bungkus tiap gambar dengan div.img-hover biar efek perspektif jalan
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('img-hover');
+    img.parentNode.insertBefore(wrapper, img);
+    wrapper.appendChild(img);
+
+    wrapper.addEventListener('mousemove', e => {
+        const rect = img.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * 5; // max ±5deg
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        img.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+        img.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1.03)';
+    });
+});
+</script>
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+ <nav class="navbar navbar-expand-lg bg-danger-subtle shadow-sm">
+  <div class="container-fluid">
+    <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./img/serviam.png" alt="Logo" width="65" height="55" class="me-2"/>
+   </a>
+    <a class="navbar-brand fw-bold" href="#">SAS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="./home.html">Home</a>
+        <a class="nav-link text-danger" href="./bentuk.html">Jenis</a>
+        <a class="nav-link text-danger" href="./transformasi.html">Transformasi</a>
+        <a class="nav-link text-danger" href="./kasus.html">Kasus</a>
+        <a class="nav-link text-danger" href="./undang.html">UURI</a>
+        <a class="nav-link text-danger" href="./tentangkami.html">Tentang Kami</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <!-- Content -->
+   <div class="jumbotron" style="background:url('./img/biru.png') center/cover no-repeat">
+  <div class="container my-5">
+    <h1 class="text-center mb-4">Eksploitasi dalam transformasi zaman</h1>
+    <br> 
+<div class="container-fluid">
+    <section class="mb-5">
+  <div class="row d-flex align-items-stretch">
+    <div class="col-md-6">
+    </div>
+          <h3>KOLONIALISME</h3>
+
+          <p>Salah satu bentuk eksploitasi pada masa kolonial adalah cultuurstelsel (1830) yang 
+            diterapkan oleh Gubernur Jenderal Van den Bosch. Pada sistem ini, petani pribumi 
+            wajib menanam komoditas ekspor. Para petani menanam di lahan mereka sendiri, kemudian 
+            hasil tanamannya ditujukan untuk dijual ke luar negeri.  Contohnya seperti kopi, 
+            teh, gula, dan indigo. Akibatnya, kebutuhan pangan masyarakat terabaikan, sementara 
+            kompensasi yang mereka terima hampir tidak ada. Kebijakan ini menimbulkan kemiskinan, 
+            kelaparan, dan penderitaan luas, sementara keuntungan mengalir ke negeri Belanda. 
+            Eksploitasi lainnya terjadi di sektor pertambangan. Tambang timah di Bangka Belitung, 
+            emas di Kalimantan, dan minyak bumi di Sumatra diolah besar-besaran. Infrastruktur 
+            dibangun untunk keuntungan Belanda, manfaatnya hampir tidak berdampak kepada rakyat 
+            Indonesia. Pekerja harus bekerja dalam kondisi berat, berbahaya, dan bergaji rendah. 
+            Di sisi lain, penebangan hutan dilakukan secara masif untuk memenuhi kebutuhan industri 
+            kayu Belanda. Eksploitasi ini menyebabkan berkurangnya hutan, erosi meningkat, banjir 
+            menjadi lebih sering, dan habitat satwa terancam. Masyarakat adat di sekitar hutan pun 
+            kehilangan sumber hidup dan ruang tinggal mereka.</p>
+
+    </section>
+
+    <section class="mb-5">
+  <div class="row align-items-stretch flex-md-row-reverse">
+    <div class="col-md-6">
+    </div>
+      <h3>NEOKOLONIALISME</h3>
+
+      <p>Neokolonialisme adalah bentuk penjajahan modern di mana suatu negara atau pihak kuat 
+        menguasai negara lain bukan melalui pendudukan langsung, tetapi lewat pengaruh ekonomi, 
+        budaya, politik, teknologi, atau institusi global. Dalam neokolonialisme, negara yang 
+        lebih lemah menjadi bergantung pada negara yang lebih kuat, misalnya melalui utang luar 
+        negeri, dominasi perusahaan multinasional, atau penetrasi budaya asing yang melemahkan 
+        identitas lokal. Bentuk penjajahan ini sering dianggap lebih halus namun tetap 
+        mempertahankan ketimpangan kekuasaan.</p>
+  </div>
+</div>
+</section>
+
+<!-- QUOTE -->
+<div class="container text-center my-5">
+  <blockquote>
+    <p class="mb-3 fs-5">"Menjadi pemimpin yang peduli, kreatif, dan berwawasan global"</p>
+    <footer class="blockquote-footer quote-name-black">Renstra Kampus St.Theresia</footer>
+  </blockquote>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-white text-center mt-5 p-3">
+  <p class="mb-0">&copy; Nay/14, Cello/19, Luigie/26. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

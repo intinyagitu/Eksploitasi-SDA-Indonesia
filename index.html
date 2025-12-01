@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksploitasi SDA Indonesia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+  /* FONT IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+/* ========================= */
+/* GLOBAL (BAGIAN ATAS) */
+/* ========================= */
+
+body {
+    background: #f6ffff;
+    font-family: "Poppins", sans-serif;   /* default untuk atas */
+    color: #18176d;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #429c9c !important;
+    border-bottom: 1px solid #f8f8fb;
+}
+.navbar-brand {
+    color: #f8f8fb !important;
+    font-weight: 600;
+    font-family: "Playfair Display", serif;
+}
+.nav-link {
+    color: #f9f9fb !important;
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-link:hover {
+    color: #18176d !important;
+}
+.nav-link.active {
+    color: #18176d !important;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(rgba(226, 252, 255, 0.7), rgba(226, 252, 255, 0.7)),
+                url("./img/soft pink bg.jpg") center/cover no-repeat;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    color: #211a74;
+}
+.hero-text {
+    background: rgba(226, 252, 255, 0.7);
+    padding: 2.3rem;
+    border-radius: 18px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(226, 252, 255, 0.7);
+    width: 80%;
+    max-width: 900px;
+}
+.hero-text h1 {
+    font-family: "Playfair Display", serif;
+    color: #18176d;
+    font-size: 2.9rem;
+}
+
+/* ========================================================= */
+/* MULAI DARI SINI (QUOTES + CARD + FOOTER) = Cormorant */
+/* ========================================================= */
+
+.container.quote-section,
+.container.my-highlights,
+footer {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+}
+
+/* FIX: Judul Section (My Favorite Quote & My Highlights) */
+h2, .section-title {
+    font-family: "Cormorant Garamond", serif !important;
+    font-weight: 600;
+    color: #4e70ae;
+    font-size: 2.2rem;
+    letter-spacing: 0.5px;
+}
+
+/* QUOTE */
+blockquote p {
+    color: hsl(221, 45%, 35%);
+    font-size: 1.5rem;
+    font-family: "Cormorant Garamond", serif;
+}
+blockquote footer {
+    color: #65a2dc;
+    font-size: 1.1rem;
+    font-style: italic;
+    font-family: "Cormorant Garamond", serif;
+}
+.quote-name-black {
+    color: #000 !important;
+}
+/* Accoerdion */
+.accordion {
+  background-color: #eee;
+  color: rgb(64, 85, 96);
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+  transition: 0.4s;
+}
+
+.active, .accordion:hover {
+  background-color: #ccc; 
+}
+
+.panel {
+  padding: 0 18px;
+  display: none;
+  background-color: white;
+  overflow: hidden;
+}
+/* CARD */
+.card {
+    border-radius: 20px;
+    border: none;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(102, 152, 231, 0.932);
+    transition: 0.3s ease;
+    font-family: "Cormorant Garamond", serif;
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgb(82, 69, 151);
+}
+.card img {
+    height: 300px;
+    object-fit: cover;
+}
+.card-title {
+    color: #7a92d3;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.card-text {
+    color: #3e409e;
+    font-size: 1.2rem;
+}
+
+/* FOOTER */
+footer {
+    background: #4a79bb;
+    color: white;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 1.1rem;
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* === Smooth Scroll === */
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body class="bg-light-subtle">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-light-subtle shadow-sm">
+  <div class="container-fluid">
+    <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./img/serviam.png" alt="Logo" width="65" height="55" class="me-2"/>
+   </a>
+    <a class="navbar-brand fw-bold" href="#">SAS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="./home.html">Home</a>
+        <a class="nav-link text-danger" href="./bentuk.html">Jenis</a>
+        <a class="nav-link text-danger" href="./transformasi.html">Transformasi</a>
+        <a class="nav-link text-danger" href="./kasus.html">Kasus</a>
+        <a class="nav-link text-danger" href="./undang.html">UURI</a>
+        <a class="nav-link text-danger" href="./tentangkami.html">Tentang Kami</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="jumbotron" style="background:url('./img/perahu.jpg') center/cover no-repeat; min-height:350px;">
+  <div class="container-fluid">
+    <div class="hero-text col-md-6">
+      <h1 class="display-5 fw-bold ">Ironi Nusantara </h1>
+      <p class="lead text">Melimpah SDA, Merana Lingkungan</p>
+
+      <!-- FIXED BUTTON -->
+      <a href="#highlights" class="btn btn-">Informasi lebih lanjut</a>
+
+    </div>
+  </div>
+</div>
+
+<!-- HIGHLIGHT -->
+<div class="container my-5" id="highlights">
+  <h2 class="text-center mb-4">Eksploitasi SDA</h2>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    <!-- PENGERTIAN -->
+    <button class="accordion">Apa Itu Eksploitasi SDA?</button>
+<div class="panel">
+  <p>Eksploitasi sumber daya alam adalah pemanfaatan bahan-bahan dari alam, seperti air, hutan, dan mineral, untuk memenuhi kebutuhan manusia. Masalah muncul kalau pemanfaatannya berlebihan atau tidak diatur, karena bisa menyebabkan kerusakan lingkungan seperti polusi, penebangan hutan, hilangnya hewan dan tumbuhan, serta perubahan iklim. Karena itu, kita perlu mengelola sumber daya alam dengan cara yang lebih bijak dan berkelanjutan.</p>
+</div>
+
+    <!-- JENIS -->
+    <div class="card">
+ <div class="card-body">
+  <h5 class="card-title">Jenis Eksploitasi SDA</h5>
+  <p class="card-text">Jenis eksploitasi sumber daya alam sendiri terdiri dari beberapa bentuk, seperti pemanfaatan hutan, laut, dan mineral melalui kegiatan penebangan, penangkapan ikan, hingga penambangan yang berlebihan.</p>
+  <a href="./bentuk.html" class="card-link">Lebih lanjut</a>
+</div>
+</div>
+
+    <!-- KASUS -->
+    <div class="card">
+ <div class="card-body">
+    <h5 class="card-title">Kasus Eksploitasi SDA</h5>
+    <p class="card-text">Lihat berbagai contoh penyalahgunaan sumber daya alam di Indonesia.</p>
+    <a href="./kasus.html" class="card-link">Lebih lanjut</a>
+  </div>
+</div>
+
+ <!-- UURI -->
+    <div class="card">
+ <div class="card-body">
+    <h5 class="card-title">UURI Terkait Eksploitasi SDA</h5>
+    <p class="card-text">Lihat aturan hukum terkait pemanfaatan sumber daya alam.</p>
+    <a href="./undang.html" class="card-link">Lebih lanjut</a>
+  </div>
+</div>
+
+<!-- TRANSFOMATIF -->
+    <div class="card">
+ <div class="card-body">
+    <h5 class="card-title"></h5>
+    <p class="card-text">Eksploitasi SDA dari masa kolonial hingga saat ini.</p>
+    <a href="./transformasi.html" class="card-link">Lebih lanjut</a>
+  </div>
+</div>
+
+<!-- TENTANG KAMI -->
+    <div class="card">
+ <div class="card-body">
+    <h5 class="card-title"></h5>
+    <p class="card-text">Tentang Kami.</p>
+    <a href="./tentangkami.html" class="card-link">Lebih lanjut</a>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<script>
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+</script>
+
+<!-- QUOTE -->
+<div class="container text-center my-5">
+  <blockquote>
+    <p class="mb-3 fs-5">"Menjadi pemimpin yang peduli, kreatif, dan berwawasan global"</p>
+    <footer class="blockquote-footer quote-name-black">Renstra Kampus St.Theresia</footer>
+  </blockquote>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-white text-center mt-5 p-3">
+  <p class="mb-0">&copy; Nay/14, Cello/19, Luigie/26. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

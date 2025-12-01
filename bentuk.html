@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksploitasi SDA Indonesia</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+    crossorigin="anonymous"
+  />
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+/* ============================= */
+/* FONT IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+/* ============================= */
+/* GLOBAL STYLING */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f6ffff; /* soft pink background */
+    font-family: "Poppins", sans-serif;
+    color: #000; /* semua teks default jadi hitam */
+    line-height: 1.6;
+}
+
+/* ============================= */
+/* NAVBAR */
+.navbar {
+    background: #429c9c !important;
+    border-bottom: 1px solid #f8f8fb;
+}
+.navbar-brand {
+    color: #f8f8fb !important; /* title navbar tetap pink */
+    font-weight: 600;
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+}
+.nav-link {
+    color: #f9f9fb !important; /* navbar link tetap pink */
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-link:hover {
+    color: #18176d !important;
+}
+.nav-link.active {
+    color: #18176d !important;
+}
+
+/* ============================= */
+/* HEADINGS */
+h1, h3 {
+    font-family: "Playfair Display", serif;
+    color: #18176d; /* title & subtitle tetap biru */
+}
+h1 {
+    font-size: 2.5rem;
+}
+h3 {
+    font-size: 1.8rem;
+}
+
+/* ============================= */
+/* PARAGRAPHS & LISTS */
+p, li, blockquote, footer, .card-text {
+    color: #000; /* semua teks lainnya jadi hitam */
+    font-family: "Cormorant Garamond", serif;
+}
+ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* ============================= */
+/* IMAGES */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.img-fluid:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ============================= */
+/* SECTIONS */
+section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* ============================= */
+/* LINKS & BUTTONS */
+a.btn {
+    font-family: "Cormorant Garamond", serif;
+    background-color: #000; /* button jadi hitam */
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a.btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* ============================= */
+/* FOOTER */
+footer {
+    background: #4a79bb;
+    color: white;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 1.1rem;
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* === Smooth Scroll === */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================= */
+/* RESPONSIVE PADDING */
+@media (max-width: 768px) {
+    .px-3 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+
+/* ============================= */
+/* Gaya gambar hover + parallax */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.img-fluid:hover {
+    /* sedikit zoom & shadow saat hover */
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Container perspective untuk efek 3D */
+.img-hover {
+    perspective: 1000px;
+}
+</style>
+
+<script>
+/* ============================= */
+/* Efek parallax mengikuti kursor */
+const imgs = document.querySelectorAll('.img-fluid');
+
+imgs.forEach(img => {
+    // Bungkus tiap gambar dengan div.img-hover biar efek perspektif jalan
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('img-hover');
+    img.parentNode.insertBefore(wrapper, img);
+    wrapper.appendChild(img);
+
+    wrapper.addEventListener('mousemove', e => {
+        const rect = img.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * 5; // max ±5deg
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        img.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+        img.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1.03)';
+    });
+});
+</script>
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+ <nav class="navbar navbar-expand-lg bg-danger-subtle shadow-sm">
+  <div class="container-fluid">
+    <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./img/serviam.png" alt="Logo" width="65" height="55" class="me-2"/>
+   </a>
+    <a class="navbar-brand fw-bold" href="#">SAS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="./home.html">Home</a>
+        <a class="nav-link text-danger" href="./bentuk.html">Jenis</a>
+        <a class="nav-link text-danger" href="./transformasi.html">Transformasi</a>
+        <a class="nav-link text-danger" href="./kasus.html">Kasus</a>
+        <a class="nav-link text-danger" href="./undang.html">UURI</a>
+        <a class="nav-link text-danger" href="./tentangkami.html">Tentang Kami</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <!-- Content -->
+   <div class="jumbotron" style="background:url('./img/awan2.jpg') center/cover no-repeat">
+  <div class="container my-5"></div>
+    <h1 class="text-center mb-4">Jenis-Jenis Eksploitasi</h1>
+    <br> 
+
+    <section class="mb-5">
+  <div class="row d-flex align-items-stretch">
+    <div class="col-md-6">
+      <img src="./img/laut.jpg" class="img-fluid rounded shadow h-100" alt="LAUT"
+      />
+    </div>
+    <div class="col-md-6 d-flex flex-column h-100 px-3">
+          <h3>🌊Eksploitasi Laut</h3>
+
+          <p>
+            Eksploitasi laut berarti pemanfaatan berbagai sumber daya yang terdapat 
+            di wilayah perairan, mulai dari kegiatan ekonomi seperti penangkapan ikan, 
+            pengambilan minyak dan gas, hingga budidaya seperti pengembangan rumput laut. 
+            Walaupun dapat memberikan keuntungan, penggunaan yang berlebihan berpotensi 
+            merusak keseimbangan ekosistem laut, mengancam keberlangsungan berbagai spesies, 
+            serta mempengaruhi pendapatan masyarakat pesisir yang bergantung pada laut.
+          </p>
+
+          <p><strong>Bentuk-Bentuk Eksploitasi Laut</strong><br /></p>
+          <ul>
+            <li>
+              <strong>Penangkapan ikan</strong>: Kegiatan menangkap ikan berlebihan, dengan jumlah 
+              yang diambil melampaui kemampuan populasi ikan untuk bertambah kembali. Selain 
+              penangkapan ilegal (IUU fishing), kegiatan seperti pemindahan hasil tangkapan secara 
+              tersembunyi di laut lepas (illegal transshipment) juga termasuk dalam pemanfaatan yang 
+              merugikan ekosistem.
+            </li>
+            <li>
+              <strong>Pertambangan minyak dan gas</strong>: Industri migas melibatkan proses 
+              pengeboran, pembangunan fasilitas transportasi, dan pengolahan minyak dan gas dari 
+              wilayah perairan tertentu. Aktivitas ini memanfaatkan sumber daya tak terbarukan 
+              dari dasar laut. Hal ini berisiko tumpahan minyak, kerusakan habitat terumbu karang, 
+              dan gangguan terhadap mahluk laut.
+            </li>
+            <li>
+              <strong>Pemanfaatan rumput laut</strong>: Pemanfaatannya menjadi eksploitasi ketika 
+              budidaya atau pemanenan dilakukan dengan cara yang merusak habitat pesisir, mengubah 
+              struktur ekosistem, atau dilakukan tanpa mempertimbangkan daya dukung lingkungan.
+            </li>
+            <li>
+              <strong>Penambangan minyak laut</strong>: Pengambilan pasir laut atau mineral lain 
+              untuk kebutuhan industri dan konstruksi, terutama bila dilakukan tanpa regulasi.
+            </li>
+          </ul>
+
+          <p><strong>Dampak Eksploitasi Laut</strong><br /></p>
+          <ul>
+            <li><strong>Ekologis & lingkungan:</strong> Mengurangi populasi ikan terlebih jika jumlahnya terlalu sedikit untuk bereproduksi secara alami.
+                                                        Ekosistem laut dan rantai makananan terganggu.
+                                                        Tempat berkembang biak makhluk hidup laut hancur, disebabkan metode penangkapan atau pemanfaatan laut yang bersifat merusak atau menghancurkan.</li>
+            <li><strong>Sosial dan ekonomi:</strong> Bagi nelayan kecil atau masyrakat pesisir, hal ini bisa merampas peluang mereka mendaatkan hasil tangkapan.
+                                                     Penurunan pendapatan bagi nelayan dan masyarakat pesisir, juga pada sektor terkait seperti pengelolah atau perdagangan hasil laut, dan industri berbasis kelautan.
+                                                     Kehilangan mata pencaharian akibat populasi makhluk hidup laut yang menipis.</li>
+          </ul>
+          
+      </div>
+    </section>
+
+    <section class="mb-5">
+  <div class="row align-items-stretch flex-md-row-reverse">
+    <div class="col-md-6">
+    <img src="./img/hutan.jpg" class="img-fluid rounded shadow h-100" alt="HUTAN"/>
+    </div>
+    <div class="col-md-6 d-flex flex-column h-100 justify-content-center px-3">
+      <h3>🌳 Eksploitasi Hutan</h3>
+
+      <p>
+        Eksploitasi hutan merujuk pada pemanfaatan sumber daya hutan secara intensif tanpa 
+        memperhatikan keberlanjutan jangka panjang, baik melalui praktik resmi maupun kegiatan 
+        ilegal. Kegiatan seperti penebangan, pembukaan lahan, dan perusakan kawasan hutan dapat 
+        mengganggu keseimbangan ekosistem, mengurangi keanekaragaman hayati, serta memicu masalah 
+        lingkungan seperti banjir, kekeringan, dan kerugian bagi masyarakat yang menggantungkan hidup 
+        pada hutan.
+      </p>
+
+      <p><strong>Bentuk-Bentuk Eksploitasi Hutan</strong><br /></p>
+      <ul>
+        <li>
+          <strong>Penebangan liar:</strong> Penebangan kayu secara tidak sah, dilakukan tanpa izin 
+          resmi dan dengan cara yang merusak, sehingga pohon-pohon ditebang sembarangan tanpa 
+          memedulikan aturan pengelolaan hutan.
+            </li>
+            <li>
+              <strong>Alih fungsi lahan:</strong> Perubahan area hutan menjadi area lain, seperti 
+              perkebunan skala besar atau pertanian intensif, yang menghilangkan tutupan hutan asli.
+            </li>
+            <li>
+              <strong>Eksploitasi untuk kebutuhan industri:</strong> Penggunaan material hutan dalam 
+              jumlah besar untuk memenuhi kebutuhan industri, termasuk industri kayu maupun proyek lain
+              yang berkedok keberlanjutan namun tetap menyebabkan kerusakan.
+            </li>
+            <li>
+              <strong>Kegiatan pertambangan:</strong> Kegiatan penambangan yang dilakukan di dalam 
+              wilayah hutan, baik yang memiliki izin maupun yang berjalan secara ilegal, berpotensi 
+              menimbulkan kerusakan lingkungan serius seperti pencemaran tanah dan air, erosi, dan 
+              hancurnya habitat.
+            </li>
+          </ul>
+
+<p><strong>Dampak Eksploitasi Hutan</strong><br /></p>
+  <ul>
+    <li>
+      <strong>Deforestasi:</strong> Pengurangan tutupan hutan yang terjadi karena aktivitas 
+      manusia dalam skala besar, sehingga kawasan hutan menyusut secara signifikan.
+    </li>
+    <li>
+      <strong>Bencana alam:</strong> Risiko banjir, longsor, dan kekeringan meningkat karena hilangnya peran 
+      pepohonan dalam menahan tanah serta mengatur aliran air di lingkungan sekitarnya. Tidak ada juga yang menyerap, menyimpan, dan meyuplai air.
+    </li>
+    <li>
+      <strong>Penurunan keanekaragaman hayati:</strong> Hilangnya habitat alami membuat banyak 
+      jenis tumbuhan dan satwa terancam atau bahkan punah.
+    </li>
+    <li>
+       <strong>Perubahan iklim:</strong> Kerusakan hutan mengurangi kemampuan lingkungan menyerap 
+       gas karbon dioksida, sehingga proses pemanasan global semakin cepat.
+    </li>
+    <li>
+       <strong>Polusi:</strong> Kegiatan pertanian atau industri yang menggantikan hutan bisa 
+       menimbulkan pencemaran air, udara, dan tanah. Polusi ini dapat membahayakan kesehatan warga, 
+       meningkatkan risiko bahan berbahaya masuk ke lingkungan, dan pada akhirnya merugikan 
+       perekonomian daerah sekitar.
+    </li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="row d-flex align-items-stretch">
+    <div class="col-md-6">
+      <img src="./img/pertambangan.jpg" class="img-fluid rounded shadow h-100" alt="MINERAL"/>
+    </div>
+    <div class="col-md-6 d-flex flex-column h-100 px-3">
+      <h3>🚧 Eksploitasi Mineral</h3>
+
+      <p>Eksploitasi mineral merupakan kegiatan mengambil mineral dan batuan dari dalam bumi 
+        melalui berbagai tahap penambangan, seperti pengeboran, pemisahan material, hingga 
+        pengangkutannya. Beragam teknik dapat digunakan—mulai dari tambang terbuka, tambang bawah 
+        tanah, penambangan placer, hingga metode in-situ. Aktivitas ini biasanya mempertimbangkan 
+        aspek ekonomi, sosial, dan lingkungan, namun praktiknya sering menimbulkan dampak merugikan
+        bagi alam, termasuk erosi, polusi, dan hilangnya habitat organisme di sekitar lokasi tambang.
+      </p>
+
+      <p><strong>Bentuk-Bentuk EKsploitasi</strong><br /></p>
+
+           <ul>
+        <li>
+          <strong>Tambang terbuka:</strong> Pengambilan mineral dengan mengeruk lapisan permukaan 
+          bumi, biasanya menghasilkan perubahan besar pada bentuk dan struktur lanskap.
+            </li>
+            <li>
+              <strong>Tambang bawah tanah:</strong> Penambangan yang dilakukan dengan membuat 
+              jaringan terowongan di bawah permukaan tanah untuk mencapai cadangan mineral yang 
+              berada lebih dalam.
+              <strong>Pengeboran:</strong> Proses melubangi lapisan bumi untuk menemukan atau 
+              mengambil mineral, baik dalam tahap eksplorasi maupun produksi.
+            </li>
+          </ul>
+
+      <p><strong>Dampak Eksploitasi</strong><br /></p>
+      <ul>
+        <li><strong>Lingkungan:</strong> Kegiatan penambangan biasaanya memicu kerusakan ekologis, 
+          seperti terjadinya erosi, perubahan bentang lahan, pencemaran air permukaan maupun air 
+          tanah, penurunan kualitas udara karena partikel debu, serta terganggunya kehidupan flora 
+          dan fauna di wilayah tambang.</li>
+        <li><strong>Ekonomi:</strong> Penambangan dilakukan untuk memperoleh keuntungan dari 
+          mineral yang diambil. Walaupun memberikan pemasukan dan membuka lapangan kerja, 
+          keuntungan tersebut tidak selalu sebanding dengan kerugian ekologis atau sosial yang 
+          muncul.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="container text-center my-5">
+  <blockquote>
+    <p class="mb-3 fs-5">"Menjadi pemimpin yang peduli, kreatif, dan berwawasan global"</p>
+    <footer class="blockquote-footer quote-name-black">Renstra Kampus St.Theresia</footer>
+  </blockquote>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-white text-center mt-5 p-3">
+  <p class="mb-0">&copy; Nay/14, Cello/19, Luigie/26. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

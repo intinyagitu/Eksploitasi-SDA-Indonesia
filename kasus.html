@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Eksploitasi SDA Indonesia</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<style>
+body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
+</style>
+</head>
+<body class="w3-light-grey">
+
+  <style>
+/* ============================= */
+/* FONT IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+/* ============================= */
+/* GLOBAL STYLING */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f6ffff; /* soft pink background */
+    font-family: "Poppins", sans-serif;
+    color: #000; /* semua teks default jadi hitam */
+    line-height: 1.6;
+}
+
+/* ============================= */
+/* NAVBAR */
+.navbar {
+    background: #429c9c !important;
+    border-bottom: 1px solid #f8f8fb;
+}
+.navbar-brand {
+    color: #f8f8fb !important; /* title navbar tetap pink */
+    font-weight: 600;
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+}
+.nav-link {
+    color: #f9f9fb !important; /* navbar link tetap pink */
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-link:hover {
+    color: #18176d !important;
+}
+.nav-link.active {
+    color: #18176d !important;
+}
+
+/* ============================= */
+/* HEADINGS */
+h1, h3 {
+    font-family: "Playfair Display", serif;
+    color: #18176d; /* title & subtitle tetap biru */
+}
+h1 {
+    font-size: 2.5rem;
+}
+h3 {
+    font-size: 1.8rem;
+}
+
+/* ============================= */
+/* PARAGRAPHS & LISTS */
+p, li, blockquote, footer, .card-text {
+    color: #000; /* semua teks lainnya jadi hitam */
+    font-family: "Cormorant Garamond", serif;
+}
+ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* ============================= */
+/* IMAGES */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.img-fluid:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ============================= */
+/* SECTIONS */
+section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* ============================= */
+/* LINKS & BUTTONS */
+a.btn {
+    font-family: "Cormorant Garamond", serif;
+    background-color: #000; /* button jadi hitam */
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a.btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* ============================= */
+/* FOOTER */
+footer {
+    background: #4a79bb; /* blue */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 1.1rem;
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* teks p di footer jadi putih */
+footer p {
+    color: white;
+}
+
+/* ============================= */
+/* RESPONSIVE PADDING */
+@media (max-width: 768px) {
+    .px-3 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+
+/* ============================= */
+/* Gaya gambar hover + parallax */
+.img-fluid {
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.img-fluid:hover {
+    /* sedikit zoom & shadow saat hover */
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Container perspective untuk efek 3D */
+.img-hover {
+    perspective: 1000px;
+}
+</style>
+
+<script>
+/* ============================= */
+/* Efek parallax mengikuti kursor */
+const imgs = document.querySelectorAll('.img-fluid');
+
+imgs.forEach(img => {
+    // Bungkus tiap gambar dengan div.img-hover biar efek perspektif jalan
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('img-hover');
+    img.parentNode.insertBefore(wrapper, img);
+    wrapper.appendChild(img);
+
+    wrapper.addEventListener('mousemove', e => {
+        const rect = img.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * 5; // max ±5deg
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        img.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+        img.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1.03)';
+    });
+});
+</script>
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+ <nav class="navbar navbar-expand-lg bg-danger-subtle shadow-sm">
+  <div class="container-fluid">
+    <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./img/serviam.png" alt="Logo" width="65" height="55" class="me-2"/>
+   </a>
+    <a class="navbar-brand fw-bold" href="#">SAS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="./home.html">Home</a>
+        <a class="nav-link text-danger" href="./bentuk.html">Jenis</a>
+        <a class="nav-link text-danger" href="./transformasi.html">Transformasi</a>
+        <a class="nav-link text-danger" href="./kasus.html">Kasus</a>
+        <a class="nav-link text-danger" href="./undang.html">UURI</a>
+        <a class="nav-link text-danger" href="./tentangkami.html">Tentang Kami</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- w3-content defines a container for fixed size centered content, 
+and is wrapped around the whole page content, except for the footer in this example -->
+<div class="w3-content" style="max-width:1400px">
+
+<!-- Header -->
+<header class="w3-container w3-center w3-padding-32"> 
+  <h1><b>Kasus Nyata</b></h1>
+  <p>Halaman ini berisi tentang kasus-kasus eksploitasi</p>
+</header>
+
+<!-- Grid -->
+<div class="w3-row">
+
+<!-- Blog entries -->
+<div class="w3-col l8 s12">
+  <!-- Blog entry -->
+  <div class="w3-card-4 w3-margin w3-white">
+    <img src="./img/hancur.jpg" style="width:100%">
+    <div class="w3-container">
+      <h3><b>RAJA AMPAT</b></h3>
+      <h5></h5><span class="w3-opacity">Papua Barat</span></h5>
+    </div>
+
+    <div class="w3-container">
+      <p>Kasus eksploitasi Raja Ampat menunjukkan bagaimana izin tambang bisa menghancurkan salah satu surga biodiversitas dunia hanya demi keuntungan sesaat. Penambangan nikel yang dibiarkan masuk ke pulau-pulau kecil telah mengikis hutan, mencemari laut, dan mengancam terumbu karang yang selama ribuan tahun menopang kehidupan masyarakat adat. Kerusakan itu bukan sekadar masalah lingkungan—tetapi bentuk pengabaian terhadap masa depan daerah yang nilai ekologis dan pariwisatanya jauh lebih berharga daripada apa pun yang bisa digali dari tanahnya. Baru setelah kerusakan terlihat nyata dan tekanan masyarakat menguat, pemerintah mencabut izin beberapa perusahaan, menegaskan bahwa Raja Ampat seharusnya dijaga, bukan dijadikan korban eksploitasi.</p>
+      <div class="w3-row">
+        <div class="w3-col m8 s12">
+          <a href="https://youtu.be/JjrfL92Omxs?si=2WeBeaVJ4DYl0K_m">
+          <p><button class="w3-button w3-padding-large w3-white w3-border"><b>CLICK TO WATCH »</b></button></p>
+          </a>
+        </div>
+        <div class="w3-col m4 w3-hide-small">      
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+
+  <!-- Blog entry -->
+  <div class="w3-card-4 w3-margin w3-white">
+  <img src="./img/kabaena.jpg" alt="Norway" style="width:100%">
+    <div class="w3-container">
+      <h3><b>PULAU KABAENA</b></h3>
+      <h5><span class="w3-opacity">Kabupaten Bombana, Sulawesi Tenggara</span></h5>
+    </div>
+
+    <div class="w3-container">
+      <p>Kerusakan Pulau Kabaena adalah potret telanjang bagaimana eksploitasi bekerja: tambang nikel yang menguasai lebih dari dua pertiga wilayah pulau dibiarkan mengikis hutan, mencemari laut, dan meracuni tubuh warga dengan logam berat seperti nikel, timbal, dan kadmium, sementara pemerintah terus membiarkannya berjalan selama dua dekade. Dari hasil uji laboratorium yang menunjukkan tingginya kadar nikel dalam urin warga, hingga hilangnya mata pencaharian nelayan dan petani laut akibat laut yang berubah menjadi lumpur limbah, semuanya menegaskan bahwa Kabaena bukan sekadar “lokasi tambang,” melainkan wilayah yang dikorbankan. Transisi energi yang katanya “hijau” justru berubah menjadi ironi, karena demi memenuhi permintaan global akan bahan baku baterai, pulau kecil yang seharusnya dilindungi justru dieksploitasi habis-habisan — alam dijarah, masyarakat adat terpinggirkan, dan ruang hidup hancur demi keuntungan yang tak pernah benar-benar kembali kepada warga Kabaena.</p>
+      <div class="w3-row">
+        <div class="w3-col m8 s12">
+        <a href="https://youtu.be/o2ETaCQ0R5M?si=Mux4ClVy7jwtTWwu">
+          <p><button class="w3-button w3-padding-large w3-white w3-border"><b>CLICK TO WATCH »</b></button></p>
+        </div>
+        <div class="w3-col m4 w3-hide-small">
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- END BLOG ENTRIES -->
+</div>
+
+<!-- Introduction menu -->
+<div class="w3-col l4">
+  
+  <!-- Posts -->
+  <div class="w3-card w3-margin">
+    <div class="w3-container w3-padding">
+      <h4>Solusi mengenai Eksploitasi SDA</h4>
+    </div>
+    <ul class="w3-ul w3-hoverable w3-white">
+      <li class="w3-padding-16">
+        <span class="w3-large">Menempatkan alam sebagai sesuatu yang memiliki martabat, bukan sekadar komoditas</span><br>
+        <span></span>
+      </li>
+      <li class="w3-padding-16">
+        <span class="w3-large">Memikirkan dampak jangka panjang demi generasi berikutnya</span><br>
+        <span></span>
+      </li> 
+      <li class="w3-padding-16">
+        <span class="w3-large">Menolak proyek yang mengikis identitas budaya atau merusak kehidupan sosial</span><br>
+        <span></span>
+      </li>   
+      <li class="w3-padding-16 w3-hide-medium w3-hide-small">
+        <span class="w3-large">Menjaga keseimbangan antara manusia, alam, dan kehidupan sosial</span><br>
+        <span></span>
+      </li>  
+    </ul>
+  </div>
+  <hr> 
+  
+<!-- END Introduction Menu -->
+</div>
+
+<!-- END GRID -->
+</div><br>
+
+<!-- END w3-content -->
+</div>
+
+<!-- QUOTE -->
+<div class="container text-center my-5">
+  <blockquote>
+    <p class="mb-3 fs-5">"Menjadi pemimpin yang peduli, kreatif, dan berwawasan global"</p>
+    <footer class="blockquote-footer quote-name-black">Renstra Kampus St.Theresia</footer>
+  </blockquote>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-white text-center mt-5 p-3">
+  <p class="mb-0">&copy; Nay/14, Cello/19, Luigie/26. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
